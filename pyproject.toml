@@ -1,3 +1,8 @@
+[tool.pyright]
+venvPath = "C:/Users/DELL/miniconda3/envs"
+venv = "librenv"
+extraPaths = ["C:/Users/DELL/miniconda3/envs/librenv/Lib/site-packages"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 asyncio_default_fixture_loop_scope = "function"

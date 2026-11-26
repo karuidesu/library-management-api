@@ -1,0 +1,8 @@
+{
+  "venvPath": "C:/Users/DELL/miniconda3/envs",
+  "venv": "librenv",
+  "pythonPath": "C:/Users/DELL/miniconda3/envs/librenv/python.exe",
+  "extraPaths": [
+    "C:/Users/DELL/miniconda3/envs/librenv/Lib/site-packages"
+  ]
+}
