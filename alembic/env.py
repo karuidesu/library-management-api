@@ -47,7 +47,7 @@ def do_run_migrations(connection):
     context.configure(
         connection=connection,
         target_metadata=target_metadata,
-        render_as_batch=True,  # Crucial for SQLite ALTER TABLE support
+        render_as_batch=settings.DATABASE_URL.startswith("sqlite"),
     )
 
     with context.begin_transaction():
@@ -57,14 +57,15 @@ def do_run_migrations(connection):
 async def run_async_migrations():
     """Run migrations in 'online' mode using async engine."""
     url = settings.DATABASE_URL
-    connect_args = {}
+    engine_kwargs = {"echo": False}
     if url.startswith("sqlite"):
-        connect_args["check_same_thread"] = False
+        engine_kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        engine_kwargs["pool_pre_ping"] = True
 
     connectable = create_async_engine(
         url,
-        echo=False,
-        connect_args=connect_args,
+        **engine_kwargs,
     )
 
     async with connectable.connect() as connection:
