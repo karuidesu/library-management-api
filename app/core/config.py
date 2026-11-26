@@ -31,7 +31,9 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 1 day
 
     # Database
-    DATABASE_URL: str = "sqlite+aiosqlite:///./agbale.db"
+    DATABASE_URL: str = (
+        "postgresql+asyncpg://postgres:diane1234@localhost:5432/agbale-db"
+    )
 
     # Default Seed Admin
     FIRST_SUPERUSER_NAME: str = "System Administrator"
@@ -48,7 +50,7 @@ class Settings(BaseSettings):
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
-    def assemble_cors_origins(cls, v: Union[str, List[str]]) -> List[str]:
+    def assemble_cors_origins(cls, v: Union[str, List[str]]) -> Union[List[str], str]:
         if isinstance(v, str) and not v.startswith("["):
             return [i.strip() for i in v.split(",") if i.strip()]
         elif isinstance(v, (list, str)):
